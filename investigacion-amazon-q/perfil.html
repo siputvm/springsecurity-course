@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - ZapaStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="historial.html">Mis Pedidos</a>
+                <a href="carrito.html" class="cart-link">
+                    Carrito (<span id="cart-count">0</span>)
+                </a>
+                <div class="user-menu">
+                    <span id="user-name">Usuario</span>
+                    <div class="dropdown">
+                        <a href="perfil.html">Mi Perfil</a>
+                        <a href="#" onclick="logout()">Cerrar Sesión</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="profile-page">
+        <div class="profile-container">
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <div class="avatar-circle">
+                        <span id="avatar-initials">U</span>
+                    </div>
+                    <h3 id="profile-name">Usuario</h3>
+                    <p id="profile-email">usuario@email.com</p>
+                </div>
+                
+                <nav class="profile-nav">
+                    <a href="#" class="profile-nav-item active" onclick="showSection('info')">Información Personal</a>
+                    <a href="#" class="profile-nav-item" onclick="showSection('addresses')">Direcciones</a>
+                    <a href="#" class="profile-nav-item" onclick="showSection('security')">Seguridad</a>
+                    <a href="historial.html" class="profile-nav-item">Mis Pedidos</a>
+                </nav>
+            </div>
+
+            <div class="profile-content">
+                <!-- Información Personal -->
+                <div class="profile-section" id="info-section">
+                    <h2>Información Personal</h2>
+                    <form id="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profileFirstName">Nombre</label>
+                                <input type="text" id="profileFirstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="profileLastName">Apellido</label>
+                                <input type="text" id="profileLastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profilePhone">Teléfono</label>
+                            <input type="tel" id="profilePhone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileBirthdate">Fecha de Nacimiento</label>
+                            <input type="date" id="profileBirthdate">
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Guardar Cambios</button>
+                    </form>
+                </div>
+
+                <!-- Direcciones -->
+                <div class="profile-section" id="addresses-section" style="display: none;">
+                    <div class="section-header">
+                        <h2>Mis Direcciones</h2>
+                        <button onclick="addAddress()" class="btn-primary">Agregar Dirección</button>
+                    </div>
+                    
+                    <div id="addresses-list">
+                        <!-- Las direcciones se cargarán dinámicamente -->
+                    </div>
+                </div>
+
+                <!-- Seguridad -->
+                <div class="profile-section" id="security-section" style="display: none;">
+                    <h2>Seguridad</h2>
+                    <form id="password-form">
+                        <div class="form-group">
+                            <label for="currentPassword">Contraseña Actual</label>
+                            <input type="password" id="currentPassword" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="newPassword">Nueva Contraseña</label>
+                            <input type="password" id="newPassword" required minlength="6">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="confirmNewPassword">Confirmar Nueva Contraseña</label>
+                            <input type="password" id="confirmNewPassword" required>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Cambiar Contraseña</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal para agregar/editar dirección -->
+        <div class="modal" id="address-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 id="address-modal-title">Agregar Dirección</h3>
+                    <span class="close" onclick="closeAddressModal()">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="address-form">
+                        <div class="form-group">
+                            <label for="addressName">Nombre de la Dirección</label>
+                            <input type="text" id="addressName" placeholder="Casa, Trabajo, etc." required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="addressStreet">Dirección</label>
+                            <input type="text" id="addressStreet" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="addressCity">Ciudad</label>
+                                <input type="text" id="addressCity" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="addressState">Estado</label>
+                                <input type="text" id="addressState" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="addressZip">Código Postal</label>
+                                <input type="text" id="addressZip" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="addressDefault">
+                                Establecer como dirección predeterminada
+                            </label>
+                        </div>
+                        
+                        <div class="modal-actions">
+                            <button type="button" onclick="closeAddressModal()" class="btn-secondary">Cancelar</button>
+                            <button type="submit" class="btn-primary">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

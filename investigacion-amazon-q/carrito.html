@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de Compras - ZapaStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <div id="auth-nav">
+                    <!-- Se carga dinámicamente según el estado de autenticación -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h2>Carrito de Compras</h2>
+        
+        <div class="cart-container">
+            <div class="cart-items" id="cart-items">
+                <!-- Los items del carrito se cargarán dinámicamente -->
+            </div>
+
+            <div class="cart-summary">
+                <h3>Resumen del Pedido</h3>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">$0.00</span>
+                </div>
+                <div class="summary-line">
+                    <span>Envío:</span>
+                    <span id="shipping">$10.00</span>
+                </div>
+                <div class="summary-line">
+                    <span>Impuestos:</span>
+                    <span id="taxes">$0.00</span>
+                </div>
+                <div class="summary-line total">
+                    <span>Total:</span>
+                    <span id="total">$0.00</span>
+                </div>
+                
+                <button onclick="proceedToCheckout()" class="btn-primary checkout-btn">
+                    Proceder al Checkout
+                </button>
+                
+                <a href="productos.html" class="continue-shopping">
+                    Continuar Comprando
+                </a>
+            </div>
+        </div>
+
+        <div class="empty-cart" id="empty-cart" style="display: none;">
+            <h3>Tu carrito está vacío</h3>
+            <p>Agrega algunos productos para comenzar</p>
+            <a href="productos.html" class="btn-primary">Ver Productos</a>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

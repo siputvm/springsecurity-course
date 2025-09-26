@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - ZapaStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+        <div class="checkout-container">
+            <div class="checkout-steps">
+                <div class="step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-title">Información de Envío</span>
+                </div>
+                <div class="step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-title">Método de Pago</span>
+                </div>
+                <div class="step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-title">Confirmación</span>
+                </div>
+            </div>
+
+            <div class="checkout-content">
+                <!-- Paso 1: Información de Envío -->
+                <div class="checkout-step" id="step-1">
+                    <h3>Información de Envío</h3>
+                    <form id="shipping-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">Nombre</label>
+                                <input type="text" id="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Apellido</label>
+                                <input type="text" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Teléfono</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Dirección</label>
+                            <input type="text" id="address" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">Ciudad</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">Estado</label>
+                                <input type="text" id="state" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="zipCode">Código Postal</label>
+                                <input type="text" id="zipCode" required>
+                            </div>
+                        </div>
+                        
+                        <button type="button" onclick="nextStep()" class="btn-primary">Continuar</button>
+                    </form>
+                </div>
+
+                <!-- Paso 2: Método de Pago -->
+                <div class="checkout-step" id="step-2" style="display: none;">
+                    <h3>Método de Pago</h3>
+                    <form id="payment-form">
+                        <div class="payment-methods">
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="credit" checked>
+                                <span>Tarjeta de Crédito</span>
+                            </label>
+                            <label class="payment-method">
+                                <input type="radio" name="paymentMethod" value="debit">
+                                <span>Tarjeta de Débito</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardNumber">Número de Tarjeta</label>
+                            <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="expiryDate">Fecha de Vencimiento</label>
+                                <input type="text" id="expiryDate" placeholder="MM/AA" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="cvv">CVV</label>
+                                <input type="text" id="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardName">Nombre en la Tarjeta</label>
+                            <input type="text" id="cardName" required>
+                        </div>
+                        
+                        <div class="checkout-actions">
+                            <button type="button" onclick="prevStep()" class="btn-secondary">Atrás</button>
+                            <button type="button" onclick="nextStep()" class="btn-primary">Continuar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Paso 3: Confirmación -->
+                <div class="checkout-step" id="step-3" style="display: none;">
+                    <h3>Confirmación del Pedido</h3>
+                    
+                    <div class="order-summary">
+                        <h4>Resumen del Pedido</h4>
+                        <div id="order-items"></div>
+                        
+                        <div class="summary-totals">
+                            <div class="summary-line">
+                                <span>Subtotal:</span>
+                                <span id="final-subtotal">$0.00</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Envío:</span>
+                                <span id="final-shipping">$10.00</span>
+                            </div>
+                            <div class="summary-line">
+                                <span>Impuestos:</span>
+                                <span id="final-taxes">$0.00</span>
+                            </div>
+                            <div class="summary-line total">
+                                <span>Total:</span>
+                                <span id="final-total">$0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="shipping-info">
+                        <h4>Información de Envío</h4>
+                        <div id="shipping-summary"></div>
+                    </div>
+                    
+                    <div class="payment-info">
+                        <h4>Método de Pago</h4>
+                        <div id="payment-summary"></div>
+                    </div>
+                    
+                    <div class="checkout-actions">
+                        <button type="button" onclick="prevStep()" class="btn-secondary">Atrás</button>
+                        <button type="button" onclick="placeOrder()" class="btn-primary">Realizar Pedido</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="order-sidebar">
+                <h3>Tu Pedido</h3>
+                <div id="checkout-items"></div>
+                <div class="order-total">
+                    <div class="summary-line">
+                        <span>Subtotal:</span>
+                        <span id="sidebar-subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Envío:</span>
+                        <span id="sidebar-shipping">$10.00</span>
+                    </div>
+                    <div class="summary-line total">
+                        <span>Total:</span>
+                        <span id="sidebar-total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

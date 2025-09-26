@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - ZapaStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <div id="auth-nav">
+                    <!-- Se carga dinámicamente según el estado de autenticación -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="products-page">
+        <div class="filters-sidebar">
+            <h3>Filtros</h3>
+            
+            <div class="filter-group">
+                <h4>Buscar</h4>
+                <input type="text" id="search-input" placeholder="Buscar productos...">
+            </div>
+
+            <div class="filter-group">
+                <h4>Categoría</h4>
+                <select id="category-filter">
+                    <option value="">Todas</option>
+                    <option value="deportivos">Deportivos</option>
+                    <option value="formales">Formales</option>
+                    <option value="casuales">Casuales</option>
+                    <option value="botas">Botas</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Marca</h4>
+                <select id="brand-filter">
+                    <option value="">Todas</option>
+                    <option value="Nike">Nike</option>
+                    <option value="Adidas">Adidas</option>
+                    <option value="Puma">Puma</option>
+                    <option value="Clarks">Clarks</option>
+                    <option value="Timberland">Timberland</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Precio</h4>
+                <select id="price-filter">
+                    <option value="">Todos</option>
+                    <option value="0-50">$0 - $50</option>
+                    <option value="50-100">$50 - $100</option>
+                    <option value="100-200">$100 - $200</option>
+                    <option value="200+">$200+</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <h4>Ordenar por</h4>
+                <select id="sort-filter">
+                    <option value="name">Nombre</option>
+                    <option value="price-low">Precio: Menor a Mayor</option>
+                    <option value="price-high">Precio: Mayor a Menor</option>
+                    <option value="rating">Calificación</option>
+                </select>
+            </div>
+
+            <button onclick="clearFilters()" class="btn-secondary">Limpiar Filtros</button>
+        </div>
+
+        <div class="products-content">
+            <div class="products-header">
+                <h2>Productos</h2>
+                <span id="products-count">0 productos encontrados</span>
+            </div>
+            
+            <div class="products-grid" id="products-grid">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

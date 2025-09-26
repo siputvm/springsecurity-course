@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZapaStore - Tienda de Calzado</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <div id="auth-nav">
+                    <!-- Se carga dinámicamente según el estado de autenticación -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Los Mejores Zapatos para Ti</h2>
+                <p>Encuentra el calzado perfecto para cada ocasión</p>
+                <a href="productos.html" class="btn-primary">Ver Productos</a>
+            </div>
+        </section>
+
+        <section class="featured-products">
+            <h3>Productos Destacados</h3>
+            <div class="products-grid" id="featured-grid">
+                <!-- Los productos se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <section class="categories">
+            <h3>Categorías</h3>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('deportivos')">
+                    <h4>Deportivos</h4>
+                </div>
+                <div class="category-card" onclick="filterByCategory('formales')">
+                    <h4>Formales</h4>
+                </div>
+                <div class="category-card" onclick="filterByCategory('casuales')">
+                    <h4>Casuales</h4>
+                </div>
+                <div class="category-card" onclick="filterByCategory('botas')">
+                    <h4>Botas</h4>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 ZapaStore. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

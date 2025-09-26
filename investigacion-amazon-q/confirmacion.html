@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido Confirmado - ZapaStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <div id="auth-nav">
+                    <!-- Se carga dinámicamente según el estado de autenticación -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="confirmation-page">
+        <div class="confirmation-container">
+            <div class="success-icon">
+                <div class="checkmark">✓</div>
+            </div>
+            
+            <h2>¡Pedido Confirmado!</h2>
+            <p class="confirmation-message">
+                Gracias por tu compra. Tu pedido ha sido procesado exitosamente.
+            </p>
+            
+            <div class="order-details">
+                <h3>Detalles del Pedido</h3>
+                <div class="order-info">
+                    <div class="info-row">
+                        <span class="label">Número de Pedido:</span>
+                        <span class="value" id="order-number"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Fecha:</span>
+                        <span class="value" id="order-date"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Total:</span>
+                        <span class="value" id="order-total"></span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Estado:</span>
+                        <span class="value status">Procesando</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-items">
+                <h3>Productos Ordenados</h3>
+                <div id="confirmed-items"></div>
+            </div>
+            
+            <div class="shipping-details">
+                <h3>Información de Envío</h3>
+                <div id="shipping-details"></div>
+                <p class="delivery-estimate">
+                    <strong>Tiempo estimado de entrega:</strong> 3-5 días hábiles
+                </p>
+            </div>
+            
+            <div class="confirmation-actions">
+                <a href="historial.html" class="btn-primary">Ver Mis Pedidos</a>
+                <a href="productos.html" class="btn-secondary">Continuar Comprando</a>
+            </div>
+            
+            <div class="next-steps">
+                <h3>¿Qué sigue?</h3>
+                <ul>
+                    <li>Recibirás un email de confirmación en los próximos minutos</li>
+                    <li>Te notificaremos cuando tu pedido sea enviado</li>
+                    <li>Puedes rastrear tu pedido en la sección "Mis Pedidos"</li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Pedidos - ZapaStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="nav-brand">
+                <h1>ZapaStore</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <div id="auth-nav">
+                    <!-- Se carga dinámicamente según el estado de autenticación -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="history-page">
+        <div class="history-header">
+            <h2>Historial de Pedidos</h2>
+            <div class="history-filters">
+                <select id="status-filter">
+                    <option value="">Todos los estados</option>
+                    <option value="procesando">Procesando</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="entregado">Entregado</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                
+                <select id="date-filter">
+                    <option value="">Todas las fechas</option>
+                    <option value="last-month">Último mes</option>
+                    <option value="last-3-months">Últimos 3 meses</option>
+                    <option value="last-year">Último año</option>
+                </select>
+                
+                <select id="sort-orders">
+                    <option value="newest">Más recientes</option>
+                    <option value="oldest">Más antiguos</option>
+                    <option value="amount-high">Mayor monto</option>
+                    <option value="amount-low">Menor monto</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="orders-container" id="orders-container">
+            <!-- Los pedidos se cargarán dinámicamente -->
+        </div>
+
+        <div class="empty-history" id="empty-history" style="display: none;">
+            <h3>No tienes pedidos aún</h3>
+            <p>Cuando realices tu primera compra, aparecerá aquí</p>
+            <a href="productos.html" class="btn-primary">Explorar Productos</a>
+        </div>
+
+        <!-- Modal para detalles del pedido -->
+        <div class="modal" id="order-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Detalles del Pedido</h3>
+                    <span class="close" onclick="closeOrderModal()">&times;</span>
+                </div>
+                <div class="modal-body" id="order-modal-body">
+                    <!-- Contenido del modal se cargará dinámicamente -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
